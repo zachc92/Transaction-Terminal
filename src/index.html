@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://kit.fontawesome.com/a5d5f37f28.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div id="sidebar">
+        <div id="user-display">
+            <i class="fa-solid fa-circle-user"></i><p>Zachary</p>
+        </div>
+        <ul id="functions">
+            <li id="search"><a href="#"><i class="fa-solid fa-magnifying-glass"></i> Search</a></li>
+            <li id="add-merchant"><a href="#"><i class="fa-solid fa-plus"></i> Add Merchant</a></li>
+            <li id="add-transaction"><a href="#"><i class="fa-solid fa-plus"></i> Add Transaction</a></li>
+        </ul>
+        <ul id="view-information">
+            <li id="view-merchants"><a href="#"><i class="fa-solid fa-store"></i> View Merchants</a></li>
+            <li id="view-transactions"><a href="#"><i class="fa-regular fa-credit-card"></i> View All Transactions</a></li>
+        </ul>
+        
+    </div>
+    <div id="main-body">
+        <form action="" id="add-merchant-form">
+            <label for="name">Merchant Name</label>
+            <input type="text" name="name" placeholder="Merchant Name" id="new-merchant-name">
+            <label for="MCC">MCC</label>
+            <input type="text" name="MCC" placeholder="MCC" id="new-merchant-mcc">
+            <button type="submit" id="submit-new-merchant">Submit</button>
+        </form>
+        <form action="" id="add-transaction-form">
+            <label for="transaction-merchant">Merchant Name</label>
+            <input type="text" name="transaction-merchant" placeholder="Merchant Name" id="new-transaction-merchant">
+            <label for="amount">Transaction Amount</label>
+            <input type="text" name="transaction-amount" placeholder="Transaction Amount" id="new-transaction-amount">
+            <label for="reference-number">Reference Number</label>
+            <input type="text" name="reference-number" placeholder="Reference Number" id="new-transaction-reference-number">
+            <button type="button" id="submit-new-transaction">Submit</button>
+        </form>
+    </div>
+</body>
+</html>

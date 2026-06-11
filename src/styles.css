@@ -1,0 +1,64 @@
+body {
+    display: flex;
+    margin: 0;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* Styling for Sidebar and Sidebar Elements */
+
+#sidebar {
+    display: flex;
+    flex-direction: column;
+    flex: 0 1 300px;
+    gap: 5rem;
+    background-color: #fcfaf8;
+    height: 100%;
+    max-width: 300px;
+}
+
+#user-display {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 2rem 2rem 0 2rem;
+}
+
+#sidebar ul {
+    margin: 0 2rem;
+    padding: 0;
+}
+
+#sidebar ul li {
+    list-style-type: none;
+    padding: 1rem 0;
+}
+
+#sidebar ul li a {
+    text-decoration: none;
+    color: black;
+}
+
+/* Styling for Main Body and Main Body Elements */
+
+#main-body {
+    height: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+#add-merchant-form {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#add-transaction-form {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
