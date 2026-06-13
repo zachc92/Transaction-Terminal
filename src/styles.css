@@ -24,6 +24,14 @@ body {
     margin: 2rem 2rem 0 2rem;
 }
 
+#search-form {
+    display: none;
+}
+
+#search-input {
+    width: 90%;
+}
+
 #sidebar ul {
     margin: 0 2rem;
     padding: 0;
@@ -61,4 +69,31 @@ body {
     flex-direction: column;
     justify-content: center;
     align-items: center;
+}
+
+#merchant-display {
+    display: none;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 1rem;
+    overflow: scroll;
+}
+
+#merchant-display div {
+    background-color: #fcfaf8;
+    border-radius: 5%;
+    margin: 0.25rem 1rem 0 1rem;
+    padding: 0.5rem;
+}
+
+#merchant-display div h3 {
+    margin: 0;
+}
+
+#merchant-transaction-display {
+    display: none;
+}
+
+#all-transaction-display {
+    display: none;
 }

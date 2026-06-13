@@ -9,10 +9,15 @@
 <body>
     <div id="sidebar">
         <div id="user-display">
-            <i class="fa-solid fa-circle-user"></i><p>Zachary</p>
+            <i class="fa-solid fa-circle-user"></i><p>User</p>
         </div>
         <ul id="functions">
             <li id="search"><a href="#"><i class="fa-solid fa-magnifying-glass"></i> Search</a></li>
+            <form action="" id="search-form">
+                <input type="text" placeholder="Merchant ID, Reference Number..." id="search-input">
+                <button type="submit" id="submit-search-term"><i class="fa-brands fa-searchengin"></i></button>
+            </form>
+            
             <li id="add-merchant"><a href="#"><i class="fa-solid fa-plus"></i> Add Merchant</a></li>
             <li id="add-transaction"><a href="#"><i class="fa-solid fa-plus"></i> Add Transaction</a></li>
         </ul>
@@ -23,6 +28,8 @@
         
     </div>
     <div id="main-body">
+
+        <!-- Add Merchant Form -->
         <form action="" id="add-merchant-form">
             <label for="name">Merchant Name</label>
             <input type="text" name="name" placeholder="Merchant Name" id="new-merchant-name">
@@ -30,15 +37,26 @@
             <input type="text" name="MCC" placeholder="MCC" id="new-merchant-mcc">
             <button type="submit" id="submit-new-merchant">Submit</button>
         </form>
+
+        <!-- Add Transaction Form -->
         <form action="" id="add-transaction-form">
-            <label for="transaction-merchant">Merchant Name</label>
-            <input type="text" name="transaction-merchant" placeholder="Merchant Name" id="new-transaction-merchant">
+            <label for="transaction-merchant-id">Merchant ID</label>
+            <input type="text" name="transaction-merchant-id" placeholder="Merchant ID" id="new-transaction-merchant-id">
             <label for="amount">Transaction Amount</label>
             <input type="text" name="transaction-amount" placeholder="Transaction Amount" id="new-transaction-amount">
             <label for="reference-number">Reference Number</label>
             <input type="text" name="reference-number" placeholder="Reference Number" id="new-transaction-reference-number">
             <button type="button" id="submit-new-transaction">Submit</button>
         </form>
+
+        <!-- Merchant List Display -->
+         <div id="merchant-display"></div>
+
+         <!-- Merchant Transaction Display -->
+          <div id="merchant-transaction-display"></div>
+
+          <!-- All Transaction Display -->
+           <div id="all-transaction-display"></div>
     </div>
 </body>
 </html>

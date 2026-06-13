@@ -1,7 +1,7 @@
 export class Transaction {
-    constructor(merchantName, transactionAmount, referenceNumber){
-        this.merchantName = merchantName;
+    constructor(transactionAmount, referenceNumber){
         this.transactionAmount = transactionAmount;
         this.referenceNumber = referenceNumber;
+        this.dateAndTime = new Date();
     }
 };
