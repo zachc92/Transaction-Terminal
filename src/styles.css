@@ -5,6 +5,18 @@ body {
     width: 100vw;
 }
 
+/* Chrome, Safari, Edge, and Opera */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+input[type=number] {
+  -moz-appearance: textfield;
+}
+
 /* Styling for Sidebar and Sidebar Elements */
 
 #sidebar {
@@ -92,8 +104,25 @@ body {
 
 #merchant-transaction-display {
     display: none;
+    flex-direction: column-reverse;
+}
+
+#merchant-transaction-display div {
+    background-color: #fcfaf8;
+    border-radius: 5%;
+    margin: 0.25rem 1rem 0 1rem;
+    padding: 0.5rem;
 }
 
 #all-transaction-display {
     display: none;
+    flex-direction: column;
+    overflow: scroll;
+}
+
+#all-transaction-display div {
+    background-color: #fcfaf8;
+    border-radius: 5%;
+    margin: 0.25rem 1rem 0 1rem;
+    padding: 0.5rem;
 }

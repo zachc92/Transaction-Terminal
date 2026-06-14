@@ -5,8 +5,8 @@ import { addMerchant, addTransaction, checkMerchantBase, getMerchants } from "./
 import { Transaction } from "./transaction.js";
 
 const controller = (() => {
-    const searchLink = document.querySelector("#search");
-    const searchForm = document.querySelector("#search-form");
+    // const searchLink = document.querySelector("#search");
+    // const searchForm = document.querySelector("#search-form");
     const addMerchantLink = document.querySelector("#add-merchant");
     const addTransactionLink = document.querySelector("#add-transaction");
     const viewMerchantsLink = document.querySelector("#view-merchants");
@@ -22,13 +22,13 @@ const controller = (() => {
     const submitNewMerchant = document.querySelector("#submit-new-merchant");
     const submitNewTransaction = document.querySelector("#submit-new-transaction");
 
-    searchLink.addEventListener("click", () => {
-        if(searchForm.style.display === "flex"){
-            searchForm.style.display = "none";
-            return;
-        }
-        searchForm.style.display = "flex";
-    });
+    // searchLink.addEventListener("click", () => {
+    //     if(searchForm.style.display === "flex"){
+    //         searchForm.style.display = "none";
+    //         return;
+    //     }
+    //     searchForm.style.display = "flex";
+    // });
 
     addMerchantLink.addEventListener("click", (e) => {
         showAddMerchantForm(e.target.parentElement.id);
@@ -51,13 +51,34 @@ const controller = (() => {
         showAddTransactionForm(e.target.parentElement.id);
     });
 
-    submitNewTransaction.addEventListener("click", () => {
+    submitNewTransaction.addEventListener("click", (e) => {
+        if(newTransactionAmount.value === ""){
+            alert("Please enter a valid transaction amount (e.g., 400.00)");
+            return;
+        }
+
+        if (/\.\d{3,}/.test(newTransactionAmount.value) === true) {
+            alert("Please enter a valid transaction amount (e.g., 400.00)");
+            return;
+        }
+
+        if(newTransactionReferenceNumber.value === ""){
+            alert("Please enter a reference number");
+            return;
+        }
+        e.preventDefault();
         const newTransaction = new Transaction(Number(newTransactionAmount.value), newTransactionReferenceNumber.value);
         addTransaction(Number(newTransactionMerchantId.value), newTransaction);
+        newTransactionAmount.value = '';
+        newTransactionReferenceNumber.value = '';
     });
 
     viewMerchantsLink.addEventListener("click", (e) => {
         showMerchantDisplay(e.target.parentElement.id);
     });
+
+    viewTransactionsLink.addEventListener("click", (e) => {
+        viewAllTransactions(e.target.parentElement.id, getMerchants());
+    })
 
 })();

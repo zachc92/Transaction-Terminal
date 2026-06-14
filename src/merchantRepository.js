@@ -6,17 +6,14 @@ const checkMerchantBase = () => {
 
 const addMerchant = (merchant) => {
     merchants.push(merchant);
-
-    console.log(merchants);
 };
 
 const addTransaction = (merchantId, transaction) => {
     if(merchants.find(obj => obj.merchantId === merchantId) === undefined){
         alert("Incorrect MID");
     } else {
-        merchants.find(obj => obj.merchantId === merchantId).transactions.push(transaction)
+        merchants.find(obj => obj.merchantId === merchantId).addTransactionToLedger(transaction);
     }
-    console.log(merchants);
 };
 
 const getMerchants = () => {

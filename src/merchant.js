@@ -10,11 +10,19 @@ export class Merchant {
         this.transactions.push(transaction);
     };
 
+    removeTransactionFromLedger = (targetIndex) => {
+        this.transactions.splice(targetIndex, 1);
+    };
+
     searchTransactionLedger = (referenceId) => {
         console.log('hi');
     };
 
-    totalLedgerCount = () => {
-        console.log('Adding all transaction totals together...');
+    totalLedgerAmount = () => {
+        let totalCents = 0;
+        this.transactions.forEach(transaction => {
+            totalCents += Math.round(transaction.transactionAmount * 100);
+        });
+        return totalCents / 100;
     };
 };
