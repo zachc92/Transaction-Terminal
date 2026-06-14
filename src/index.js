@@ -1,7 +1,7 @@
 import './styles.css';
-import { showAddMerchantForm, showAddTransactionForm, showMerchantDisplay, createMerchantEntry, viewMerchantTransactions, viewAllTransactions } from './dom.js';
+import { showAddMerchantForm, showAddTransactionForm, showMerchantDisplay, createMerchantEntry, removeMerchantEntry, viewMerchantTransactions, viewAllTransactions } from './dom.js';
 import { Merchant } from "./merchant.js";
-import { addMerchant, addTransaction, checkMerchantBase, getMerchants } from "./merchantRepository.js";
+import { addMerchant, removeMerchant, addTransaction, checkMerchantBase, getMerchants } from "./merchantRepository.js";
 import { Transaction } from "./transaction.js";
 
 const controller = (() => {
@@ -11,6 +11,8 @@ const controller = (() => {
     const addTransactionLink = document.querySelector("#add-transaction");
     const viewMerchantsLink = document.querySelector("#view-merchants");
     const viewTransactionsLink = document.querySelector("#view-transactions");
+
+    const mainBody = document.querySelector("#main-body");
 
     const newMerchantName = document.querySelector("#new-merchant-name");
     const newMerchantMCC = document.querySelector("#new-merchant-mcc");
@@ -30,12 +32,37 @@ const controller = (() => {
     //     searchForm.style.display = "flex";
     // });
 
+    const pageLoad = () => {
+        if(checkMerchantBase() === "empty"){
+            showAddMerchantForm("add-merchant");
+        } else {
+            showAddMerchantForm("view-merchants");
+        }
+    };
+
+    pageLoad();
+
+    mainBody.addEventListener("click", (e) => {
+        if(e.target.data === "delete-merchant"){
+            removeMerchant(e.target.parentElement.id);
+            removeMerchantEntry(e.target.parentElement.id);
+        };
+    });
+
     addMerchantLink.addEventListener("click", (e) => {
         showAddMerchantForm(e.target.parentElement.id);
     });
 
     submitNewMerchant.addEventListener("click", (e) => {
         e.preventDefault();
+        if(newMerchantName.value === ""){
+            alert("Please enter a merchant name.");
+            return;
+        }
+        if(newMerchantMCC.value === ""){
+            alert("Please enter the merchant's MCC.");
+            return;
+        }
         const newMerchant = new Merchant(newMerchantName.value, newMerchantMCC.value);
         addMerchant(newMerchant);
         createMerchantEntry(newMerchant);
@@ -45,7 +72,7 @@ const controller = (() => {
 
     addTransactionLink.addEventListener("click", (e) => {
         if(checkMerchantBase() === "empty"){
-            alert("Must Create a Merchant First");
+            alert("Please add a merchant first.");
             return;
         }
         showAddTransactionForm(e.target.parentElement.id);
@@ -74,10 +101,18 @@ const controller = (() => {
     });
 
     viewMerchantsLink.addEventListener("click", (e) => {
+        if(checkMerchantBase() === "empty"){
+            alert("Please add a merchant first.");
+            return;
+        }
         showMerchantDisplay(e.target.parentElement.id);
     });
 
     viewTransactionsLink.addEventListener("click", (e) => {
+        if(checkMerchantBase() === "empty"){
+            alert("Please add a merchant first.");
+            return;
+        }
         viewAllTransactions(e.target.parentElement.id, getMerchants());
     })
 

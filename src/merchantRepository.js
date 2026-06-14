@@ -8,6 +8,13 @@ const addMerchant = (merchant) => {
     merchants.push(merchant);
 };
 
+const removeMerchant = (id) => {
+    const targetIndex = merchants.findIndex(obj => obj.merchantId === Number(id))
+        if (targetIndex !== -1){
+            merchants.splice(targetIndex, 1);
+        };
+};
+
 const addTransaction = (merchantId, transaction) => {
     if(merchants.find(obj => obj.merchantId === merchantId) === undefined){
         alert("Incorrect MID");
@@ -20,4 +27,4 @@ const getMerchants = () => {
     return merchants;
 };
 
-export { addMerchant, addTransaction, checkMerchantBase, getMerchants };
+export { addMerchant, removeMerchant, addTransaction, checkMerchantBase, getMerchants };

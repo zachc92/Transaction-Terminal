@@ -14,9 +14,9 @@ export class Merchant {
         this.transactions.splice(targetIndex, 1);
     };
 
-    searchTransactionLedger = (referenceId) => {
-        console.log('hi');
-    };
+    // searchTransactionLedger = (referenceId) => {
+    //     console.log('hi');
+    // };
 
     totalLedgerAmount = () => {
         let totalCents = 0;

@@ -50,6 +50,7 @@ const createMerchantEntry = (merchant) => {
     const merchantId = document.createElement("p");
     const merchantMCC = document.createElement("p");
     const merchantViewLedger = document.createElement("button");
+    const removeMerchant = document.createElement("button");
 
     merchantViewLedger.addEventListener("click", (e) => {
         viewMerchantTransactions(e, merchant);
@@ -61,9 +62,15 @@ const createMerchantEntry = (merchant) => {
     merchantMCC.textContent = `MCC: ${merchant.mcc}`;
     merchantViewLedger.textContent = "View Ledger";
     merchantViewLedger.data = "ledger";
+    removeMerchant.textContent = "Delete Merchant";
+    removeMerchant.data = "delete-merchant";
 
-    merchantDiv.append(merchantName, merchantId, merchantMCC, merchantViewLedger);
+    merchantDiv.append(merchantName, merchantId, merchantMCC, merchantViewLedger, removeMerchant);
     merchantDisplay.appendChild(merchantDiv);
+};
+
+const removeMerchantEntry = (id) => {
+    document.getElementById(id).remove();
 };
 
 const viewMerchantTransactions = (e, merchant) => {
@@ -137,4 +144,4 @@ const viewAllTransactions = (e, merchants) => {
     });
 };
 
-export { showAddMerchantForm, showAddTransactionForm, showMerchantDisplay, createMerchantEntry, viewMerchantTransactions, viewAllTransactions };
+export { showAddMerchantForm, showAddTransactionForm, showMerchantDisplay, createMerchantEntry, removeMerchantEntry, viewMerchantTransactions, viewAllTransactions };
