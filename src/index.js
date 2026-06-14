@@ -44,8 +44,12 @@ const controller = (() => {
 
     mainBody.addEventListener("click", (e) => {
         if(e.target.data === "delete-merchant"){
-            removeMerchant(e.target.parentElement.id);
-            removeMerchantEntry(e.target.parentElement.id);
+            if(prompt("Type DELETE to remove this merchant and all their data.\nThis is irreversible.") === "DELETE"){
+                removeMerchant(e.target.parentElement.id);
+                removeMerchantEntry(e.target.parentElement.id);
+            } else {
+                alert("Merchant not removed.");
+            };
         };
     });
 
