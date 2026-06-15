@@ -14,10 +14,6 @@ export class Merchant {
         this.transactions.splice(targetIndex, 1);
     };
 
-    // searchTransactionLedger = (referenceId) => {
-    //     console.log('hi');
-    // };
-
     totalLedgerAmount = () => {
         let totalCents = 0;
         this.transactions.forEach(transaction => {
@@ -25,4 +21,11 @@ export class Merchant {
         });
         return totalCents / 100;
     };
+
+    static fromJSON(data) {
+        const instance = new Merchant(data.name, data.mcc);
+        instance.merchantId = data.merchantId; // Restore the original ID
+        instance.transactions = data.transactions || []; // Restore historical transactions
+        return instance;
+    }
 };

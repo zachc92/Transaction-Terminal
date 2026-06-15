@@ -1,12 +1,10 @@
 import './styles.css';
-import { showAddMerchantForm, showAddTransactionForm, showMerchantDisplay, createMerchantEntry, removeMerchantEntry, viewMerchantTransactions, viewAllTransactions } from './dom.js';
+import { showAddMerchantForm, showAddTransactionForm, showMerchantDisplay, createMerchantEntry, removeMerchantEntry, viewMerchantTransactions, viewAllTransactions, renderMerchants, merchantTransactionDisplay } from './dom.js';
 import { Merchant } from "./merchant.js";
-import { addMerchant, removeMerchant, addTransaction, checkMerchantBase, getMerchants } from "./merchantRepository.js";
+import { addMerchant, removeMerchant, addTransaction, deleteTransaction, checkMerchantBase, getMerchants } from "./merchantRepository.js";
 import { Transaction } from "./transaction.js";
 
 const controller = (() => {
-    // const searchLink = document.querySelector("#search");
-    // const searchForm = document.querySelector("#search-form");
     const addMerchantLink = document.querySelector("#add-merchant");
     const addTransactionLink = document.querySelector("#add-transaction");
     const viewMerchantsLink = document.querySelector("#view-merchants");
@@ -24,18 +22,11 @@ const controller = (() => {
     const submitNewMerchant = document.querySelector("#submit-new-merchant");
     const submitNewTransaction = document.querySelector("#submit-new-transaction");
 
-    // searchLink.addEventListener("click", () => {
-    //     if(searchForm.style.display === "flex"){
-    //         searchForm.style.display = "none";
-    //         return;
-    //     }
-    //     searchForm.style.display = "flex";
-    // });
-
     const pageLoad = () => {
         if(checkMerchantBase() === "empty"){
             showAddMerchantForm("add-merchant");
         } else {
+            renderMerchants(getMerchants());
             showAddMerchantForm("view-merchants");
         }
     };
@@ -108,6 +99,8 @@ const controller = (() => {
         if(checkMerchantBase() === "empty"){
             alert("Please add a merchant first.");
             return;
+        } else {
+            renderMerchants(getMerchants());
         }
         showMerchantDisplay(e.target.parentElement.id);
     });
@@ -118,6 +111,24 @@ const controller = (() => {
             return;
         }
         viewAllTransactions(e.target.parentElement.id, getMerchants());
-    })
+    });
+
+    merchantTransactionDisplay.addEventListener("click", (e) => {
+    if (e.target.classList.contains("delete-transaction-btn")) {
+        const transactionDiv = e.target.parentElement;
+        const referenceNumber = transactionDiv.id;
+        const merchantId = Number(transactionDiv.dataset.merchantId);
+
+        deleteTransaction(merchantId, referenceNumber);
+        transactionDiv.remove();
+
+        const currentMerchant = getMerchants().find(obj => obj.merchantId === merchantId);
+        
+        const totalContainer = merchantTransactionDisplay.querySelector(".ledger-total-text");
+        if (totalContainer && currentMerchant) {
+            totalContainer.textContent = `Ledger Total: ${currentMerchant.totalLedgerAmount().toFixed(2)}`;
+        }
+    }
+});
 
 })();

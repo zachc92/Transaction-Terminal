@@ -36,14 +36,6 @@ input[type=number] {
     margin: 2rem 2rem 0 2rem;
 }
 
-#search-form {
-    display: none;
-}
-
-#search-input {
-    width: 90%;
-}
-
 #sidebar ul {
     margin: 0 2rem;
     padding: 0;

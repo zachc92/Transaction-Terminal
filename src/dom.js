@@ -65,6 +65,8 @@ const createMerchantEntry = (merchant) => {
     removeMerchant.textContent = "Delete Merchant";
     removeMerchant.data = "delete-merchant";
 
+    
+
     merchantDiv.append(merchantName, merchantId, merchantMCC, merchantViewLedger, removeMerchant);
     merchantDisplay.appendChild(merchantDiv);
 };
@@ -92,21 +94,15 @@ const viewMerchantTransactions = (e, merchant) => {
         transactionReferenceNumber.id = element.referenceNumber;
         transactionDate.textContent = element.dateAndTime;
         removeTransaction.textContent = "Delete";
-
-        removeTransaction.addEventListener("click", (e) => {
-            const targetIndex = merchant.transactions.findIndex(obj => obj.referenceNumber === element.referenceNumber)
-            if (targetIndex !== -1){
-                merchant.removeTransactionFromLedger(targetIndex);
-                totalView.textContent = `Ledger Total: ${merchant.totalLedgerAmount().toFixed(2)}`;
-            };
-            e.target.parentElement.remove();
-        });
+        removeTransaction.classList.add("delete-transaction-btn"); 
+        transactionDiv.dataset.merchantId = merchant.merchantId;
 
         transactionDiv.append(transactionDate, transactionReferenceNumber, transactionAmount, removeTransaction);
         merchantTransactionDisplay.appendChild(transactionDiv);        
     });
 
     totalView.textContent = `Ledger Total: ${merchant.totalLedgerAmount().toFixed(2)}`;
+    totalView.classList.add("ledger-total-text")
 
     totalViewDiv.appendChild(totalView);
     merchantTransactionDisplay.appendChild(totalViewDiv);
@@ -144,4 +140,12 @@ const viewAllTransactions = (e, merchants) => {
     });
 };
 
-export { showAddMerchantForm, showAddTransactionForm, showMerchantDisplay, createMerchantEntry, removeMerchantEntry, viewMerchantTransactions, viewAllTransactions };
+const renderMerchants = (merchantsArray) => {
+    merchantDisplay.textContent = "";
+    
+    merchantsArray.forEach(merchant => {
+        createMerchantEntry(merchant);
+    });
+};
+
+export { showAddMerchantForm, showAddTransactionForm, showMerchantDisplay, createMerchantEntry, removeMerchantEntry, viewMerchantTransactions, viewAllTransactions, renderMerchants, merchantTransactionDisplay };
